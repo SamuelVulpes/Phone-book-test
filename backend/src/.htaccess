@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteBase /
+
+# Если запрашивают реальный файл (css, js, png, jpg и т.д.) - отдаем его
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Все запросы, начинающиеся с /api/ - в index.php
+RewriteRule ^api/ index.php [QSA,L]
+
+# Все остальные запросы - тоже в index.php
+RewriteRule ^ index.php [QSA,L]

@@ -1,0 +1,35 @@
+version: '3.8'
+
+name: super-project
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    environment:
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_ROOT_PASSWORD: 11111
+    networks:
+      - app-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: 11111
+    networks:
+      - app-network
+    depends_on:
+      - db
+
+volumes:
+  backend_mysql_data:
+
+networks:
+  app-network:
+    driver: bridge
