@@ -28,12 +28,10 @@ class Admin extends Entity
     {
         $users = $this->getAll(
             ['login'=>$login, 'token'=>$token],
-            ['email' => FILTER_TYPE::EQUALS,'password' => FILTER_TYPE::EQUALS],
+            ['login' => FILTER_TYPE::EQUALS,'token' => FILTER_TYPE::EQUALS],
             SPLIT_TYPE::AND
         );
-        if ($users && count($users) != 1) {
-            return false;
-        }
+        if ($users && count($users) != 1) throw new Exception('Не найдено ни одного пользователя с такими параметрами');
 
         return true;
     }
@@ -65,13 +63,12 @@ class Admin extends Entity
             ['login' => FILTER_TYPE::EQUALS,'password' => FILTER_TYPE::EQUALS],
             SPLIT_TYPE::OR
         );
-        if (count($users) != 1) return false;
+        if (count($users) != 1) throw new Exception("Количество пользователей не равно одному");
+        ;
         
         $token = $this->createToken();
         $user = $users[0];
-        $updateResult = $this->update($user['id'], ['token'=>$token]);
-        
-        if (!$updateResult) return false;
+        $this->update($user['id'], ['token'=>$token]);
         
         return $token;
     }
@@ -91,7 +88,7 @@ class Admin extends Entity
             ['login' => FILTER_TYPE::EQUALS, 'email' => FILTER_TYPE::EQUALS],
             SPLIT_TYPE::OR
         );
-        if (count($users) > 0) return false;
+        if (count($users) > 0) throw new Exception("Пользователи с такими параметрами уже существуют");
 
         $data['password'] = $hashedPassword;
         $data['token'] = $token;
@@ -110,11 +107,8 @@ class Admin extends Entity
         );
         if (count($users) != 1) return false;
 
-        $data['token'] = $token;
         $user = $users[0];
-        $updateResult = $this->update($user['id'], ['token'=>'']);
-
-        if (!$updateResult) return false;
+        $this->update($user['id'], ['token'=>'']);
 
         return true;
     }

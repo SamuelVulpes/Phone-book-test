@@ -1,24 +1,16 @@
 <?php
 require_once __DIR__ . '/../../Source/EntityFactory.php';
-
-function jsonResponse($data, $statusCode = 200) 
-{
-    http_response_code($statusCode);
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
+require_once __DIR__ . '/../jsonResponse.php';
 
 try 
 {
-  $student = EntityFactory::createStudent([
+  $entity = EntityFactory::createStudent([
     'tableName' => 'PHONE_BOOK.STUDENTS'
   ]);
-  (array) $students = $student->getAll();
+  (array) $students = $entity->getAll();
   $result = [
     'status'=>'ok',
-    'grid'=> [
-    ]
+    'grid'=> []
   ];
   $grid = [
     'title'=>'Студенты',
@@ -60,10 +52,8 @@ try
     $groupId = $item['group_id'];
 
     // Добавляем имя группы в элемент
-    $stmt = $student->executeQuery("SELECT * FROM `PHONE_BOOK`.`GROUPS` 
-                                    WHERE id = :group_id", [
-                                        'group_id' => $groupId
-                                    ]);
+    $stmt = $entity->executeQuery("SELECT * FROM `PHONE_BOOK`.`GROUPS` WHERE id = :group_id", 
+                                  ['group_id' => $groupId]);
     if (!empty($stmt)) {
       $groupName = $stmt[0]['name'];
       array_push($grid['columns'][1]['values'],$groupName);
@@ -72,7 +62,7 @@ try
 
   $result['grid'] = $grid;
 
-  echo json_encode($result);
+  jsonResponse($result, 200);
 }
 catch (PDOException $e) 
 {

@@ -3,8 +3,8 @@
 define('APP_NAME', 'Система управления');
 define('APP_VERSION', '1.0.0');
 
-// Настройки БД - используем TCP/IP вместо сокета
-define('DB_HOST', getenv('DB_HOST') ?: 'localhost');  // Используем 127.0.0.1 вместо localhost
+// Настройки БД - используемтся TCP/IP вместо сокета
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
 define('DB_NAME', getenv('MYSQL_DATABASE') ?: 'myapp_db');
 define('DB_USER', getenv('MYSQL_USER') ?: 'app_user');
 define('DB_PASSWORD', getenv('MYSQL_PASSWORD') ?: '1111');

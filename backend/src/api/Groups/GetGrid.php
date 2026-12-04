@@ -1,13 +1,6 @@
 <?php
 require_once __DIR__ . '/../../Source/EntityFactory.php';
-
-function jsonResponse($data, $statusCode = 200) 
-{
-    http_response_code($statusCode);
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
+require_once __DIR__ . '/../jsonResponse.php';
 
 try 
 {
@@ -16,9 +9,8 @@ try
   ]);
   (array) $groups = $group->getAll();
   $result = [
-    'status'=>'ok',
-    'grid'=> [
-    ]
+    'status'=>'success',
+    'grid'=> []
   ];
   $grid = [
     'title'=>'Группы',
@@ -46,7 +38,7 @@ try
 
   $result['grid'] = $grid;
 
-  echo json_encode($result);
+  jsonResponse($result, 200);
 }
 catch (PDOException $e) 
 {

@@ -14,12 +14,6 @@ try {
       'tableName' => 'ACCOUNTS.USERS'
   ]);
   $result = $entity->validateToken($_GET['login'],$_GET['token']);
-  if (!$result) {
-    jsonResponse([
-        'status' => 'error',
-        'message' => 'Token outdated'
-    ], 403);
-  }
   jsonResponse([
       'status' => 'success',
       'message' => 'You authorized',

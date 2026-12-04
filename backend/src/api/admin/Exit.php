@@ -15,12 +15,6 @@ try
       'tableName' => 'ACCOUNTS.USERS'
   ]);
   $result = $entity->exit($_GET['login'],$_GET['token']);
-  if (!$result) {
-    jsonResponse([
-        'status' => 'error',
-        'message' => 'Account exit error'
-    ], 400);
-  }
   jsonResponse([
       'status' => 'success',
       'message' => 'Account exit successfully',

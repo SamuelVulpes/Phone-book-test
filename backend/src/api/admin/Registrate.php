@@ -15,12 +15,6 @@ try
       'tableName' => 'ACCOUNTS.USERS'
   ]);
   $result = $entity->registrate($data);
-  if (!$result) {
-    jsonResponse([
-        'status' => 'error',
-        'message' => 'Account creation error'
-    ], 400);
-  }
   jsonResponse([
       'status' => 'success',
       'message' => 'Account created successfully',

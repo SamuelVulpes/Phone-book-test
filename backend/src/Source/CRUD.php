@@ -150,7 +150,7 @@ trait CrudMethods
         $allowedData = array_intersect_key($data, array_flip($this->columns));
         unset($allowedData[$this->primaryKey]);
         
-        if (empty($allowedData)) return false;
+        if (empty($allowedData)) throw new Exception("Нет допущенных данных в запросу");
         
         $set = [];
         foreach (array_keys($allowedData) as $column) {
@@ -192,7 +192,7 @@ trait CrudMethods
             }
         }
 
-        if ($foreignKeysExist && !$deletedForeign) return false; 
+        if ($foreignKeysExist && !$deletedForeign) throw new Exception("Удаление записей с внешними ключами не удалось.");
         // Удаление записи
         $result = False;
         $sql = "DELETE FROM {$this->tableName} WHERE {$this->primaryKey} = :id";

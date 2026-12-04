@@ -1,33 +1,33 @@
 <?php
 require_once __DIR__ . '/../../Source/EntityFactory.php';
+require_once __DIR__ . '/../jsonResponse.php';
 
-function jsonResponse($data, $statusCode = 200)
+try 
 {
-    http_response_code($statusCode);
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
-try {
-    $student = EntityFactory::createStudent([
+    $entity = EntityFactory::createStudent([
         'tableName' => 'PHONE_BOOK.STUDENTS'
     ]);
-    echo json_encode([
+    $result = $entity->create($data);
+    jsonResponse([
         'status' => 'success',
-        'message' => 'Student created successfully',
-        'id'=>$student->create($data)
-    ]);
-} catch (PDOException $e) {
-    error_log("Database error: " . $e->getMessage());
+        'message' => 'Create success',
+        'id'=>$result
+    ], 200);
+}
+catch (PDOException $e) 
+{
+  error_log("Database error: " . $e->getMessage());
 
-    jsonResponse([
-        'error' => 'Database error occurred',
-        'status' => 'error'
-    ], 500);
+  jsonResponse([
+      'error' => 'Database error occurred',
+      'status' => 'error'
+  ], 500);
 
-} catch (Exception $e) {
-    jsonResponse([
-        'error' => $e->getMessage(),
-        'status' => 'error'
-    ], 400);
+} 
+catch (Exception $e) 
+{
+  jsonResponse([
+    'error' => $e->getMessage(),
+    'status' => 'error'
+  ], 400);
 }

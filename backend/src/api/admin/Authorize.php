@@ -15,12 +15,6 @@ try
       'tableName' => 'ACCOUNTS.USERS'
   ]);
   $result = $entity->authorize($data);
-  if (!$result) {
-    jsonResponse([
-        'status' => 'error',
-        'message' => 'Authorize error'
-    ], 403);
-  }
   jsonResponse([
       'status' => 'success',
       'message' => 'Authorize successfull',
