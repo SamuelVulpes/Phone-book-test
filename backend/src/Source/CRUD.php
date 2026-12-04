@@ -39,7 +39,6 @@ trait CrudMethods
             };
         } catch (PDOException $e) {
             // Логируем ошибку
-            echo json_encode(['error' => 'Database error occurred', 'details' => $e->getMessage()]);
             error_log("Database error: " . $e->getMessage());
             return false;
         }
@@ -54,6 +53,8 @@ trait CrudMethods
     }
     
     public function getAll(array $filters = [], $filterType = [], SPLIT_TYPE $splitType = SPLIT_TYPE::AND, array $orderBy = [])
+    : mixed
+    // array, bool
     {
         $sql = "SELECT * FROM {$this->tableName}";
         
@@ -157,7 +158,6 @@ trait CrudMethods
         }
         
         $sql = "UPDATE {$this->tableName} SET " . implode(', ', $set) . " WHERE id = :id";
-        echo json_encode($sql);
         $allowedData['id'] = $id;
         
         return $this->executeQuery($sql, $allowedData) !== false;

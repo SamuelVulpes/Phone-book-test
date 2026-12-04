@@ -41,7 +41,8 @@ try {
     $users->addColumn(COLUMNTYPE::VARCHAR, 'password')
           ->setLength(30);
     $users->addColumn(COLUMNTYPE::VARCHAR, 'token')
-          ->setLength(32);
+          ->setLength(32)
+          ->nullable();
 
     
     $usersRoles = $accounts->registrateTable('USERS_ROLES');

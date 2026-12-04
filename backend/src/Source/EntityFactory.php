@@ -2,6 +2,7 @@
 
 require_once '/var/www/html/objects/Student.php';
 require_once '/var/www/html/objects/Group.php';
+require_once '/var/www/html/objects/Admin.php';
 
 require_once '/var/www/html/Source/Entity.php';
 class EntityFactory
@@ -31,5 +32,9 @@ class EntityFactory
     public static function createGroup(array $config = []): Group
     {
         return self::create(Group::class, $config);
+    }
+    public static function createAdmin(array $config = []): Admin
+    {
+        return self::create(Admin::class, $config);
     }
 }

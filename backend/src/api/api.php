@@ -29,10 +29,24 @@ if (!$entity or !is_dir("/var/www/html/api/$entity")) {
 }
 
 $actions = [
-    // [
-    //     'name' => 'Auth',
-    //     'file' => 'Auth.php'
-    // ],
+    // Админ
+    [
+        'name' => 'Authorize',
+        'file' => 'Authorize.php'
+    ],
+    [
+        'name' => 'Registrate',
+        'file' => 'Registrate.php'
+    ],
+    [
+        'name' => 'ValidateToken',
+        'file' => 'ValidateToken.php'
+    ],
+    [
+        'name' => 'Exit',
+        'file' => 'Exit.php'
+    ],
+    // Остальное
     [
         'name' => 'GetGrid',
         'file' => 'GetGrid.php'
@@ -75,8 +89,6 @@ function apiEndpointError() {
 foreach ($actions as $key => $value) {
     if ($action == $value['name']) {
         $file = $value['file'];
-        // echo json_encode($entity);
-        // echo json_encode($file);
         if (!file_exists("/var/www/html/api/$entity/$file")) {
             apiEndpointError();
             return;
