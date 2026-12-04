@@ -101,7 +101,7 @@ export async function initiate(refresh_table, id) {
   let values = await getValues(id)
   
   currentForm?.destroy()
-  currentForm = new Form('Создание студента', data, options)
+  currentForm = new Form('Редактирование студента', data, options)
   currentForm.render()
   currentForm.setValues(values)
   

@@ -2,14 +2,6 @@
 require_once __DIR__ . '/../../Source/EntityFactory.php';
 require_once __DIR__ . '/../jsonResponse.php';
 
-function jsonResponse($data, $statusCode = 200)
-{
-    http_response_code($statusCode);
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
-
 try {
     $entity = EntityFactory::createStudent([
         'tableName' => 'PHONE_BOOK.STUDENTS'

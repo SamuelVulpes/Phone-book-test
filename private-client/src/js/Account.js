@@ -1,3 +1,5 @@
+import { toast } from './main.js'
+
 async function registrateAdmin(data) {
 
   const content = {
@@ -10,8 +12,10 @@ async function registrateAdmin(data) {
 
   const result = await fetch('http://localhost:8000/api/?action=Registrate&entity=Admin', content)
   const json =  await result.json()
+
+  toast.error(json.error);
   
-  if (json.token) {
+  if (json.token !== undefined) {
     localStorage.setItem('login',data['login'])
     localStorage.setItem('token',json.token)
     return true
@@ -30,8 +34,12 @@ async function authorizeAdmin(data) {
 
   const result = await fetch('http://localhost:8000/api/?action=Authorize&entity=Admin', content)
   const json =  await result.json()
-  
-  if (json.token) {
+
+  if (json.error !== undefined) {
+    toast.error(json.error);
+  }
+
+  if (json.token !== undefined) {
     localStorage.setItem('login',data['login'])
     localStorage.setItem('token',json.token)
     return true
@@ -102,7 +110,7 @@ function renderAuthPage(renderAdminPage) {
     `;
 
     // Обработка отправки формы регистрации
-    document.getElementById('register-form').addEventListener('submit', (e) => {
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       
       const form = document.getElementById('register-form')
@@ -110,8 +118,9 @@ function renderAuthPage(renderAdminPage) {
 
       const formData = new FormData(form)
       const payload = Object.fromEntries(formData.entries())
-      
-      if (registrateAdmin(payload)) renderAdminPage()
+
+      if (await registrateAdmin(payload)) renderAdminPage()
+      // else toast.error('Ошибка регистрации.');
     });
 
     // Возврат на страницу авторизации
@@ -148,7 +157,7 @@ function renderAuthPage(renderAdminPage) {
     `;
 
     // Обработка отправки формы входа
-    document.getElementById('login-form').addEventListener('submit', (e) => {
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       
       const form = document.getElementById('login-form')
@@ -157,7 +166,7 @@ function renderAuthPage(renderAdminPage) {
       const formData = new FormData(form)
       const payload = Object.fromEntries(formData.entries())
       
-      if (authorizeAdmin(payload)) renderAdminPage()
+      if (await authorizeAdmin(payload)) renderAdminPage()
     });
 
     // Переход на страницу регистрации при клике на кнопку

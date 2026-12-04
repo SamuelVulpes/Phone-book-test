@@ -1,6 +1,7 @@
 
 import { isAuth, accountExit } from './Account.js';
 import { Table } from './table.js';
+import { Toast } from './Toast.js';
 import { LeftMenu } from './left-menu.js';
 // import { Data } from './contract.js';
 import { initiate as GroupCreateInitiate } from '.././modalWindow/onAdd/Groups.js';
@@ -231,6 +232,8 @@ async function getGrid() {
   }
 }
 
+export const toast = new Toast({ duration: 3000, gap: 10, offset: 20, maxWidth: 340, maxHeight: 300 });
+
 async function render_page() {
 
   function renderAdminPages() {
@@ -268,9 +271,11 @@ async function render_page() {
     getGrid()
   }
   const auth = await isAuth(renderAdminPages)
+  toast.render()
   
   if (!auth) return
   renderAdminPages()
+  toast.render()
 
 }
 

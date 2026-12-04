@@ -61,10 +61,9 @@ class Admin extends Entity
         $users = $this->getAll(
             ['login'=>$login, 'password'=>$hashedPassword],
             ['login' => FILTER_TYPE::EQUALS,'password' => FILTER_TYPE::EQUALS],
-            SPLIT_TYPE::OR
+            SPLIT_TYPE::AND
         );
-        if (count($users) != 1) throw new Exception("Количество пользователей не равно одному");
-        ;
+        if (count($users) != 1) throw new Exception("Такого пользователя не существует");
         
         $token = $this->createToken();
         $user = $users[0];

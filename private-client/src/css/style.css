@@ -1,3 +1,5 @@
+@import url('toast.css');
+
 * {
     margin: 0;
     padding: 0;
@@ -88,10 +90,18 @@ header {
 header #collapse-btn {
     width: 40px;
     height: 40px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     background: transparent;
     border: none;
     cursor: pointer;
+}
+header #collapse-btn:hover {
+    background: rgba(0, 0, 0, 0.06);
 }
 header #project-logo {
     display: flex;

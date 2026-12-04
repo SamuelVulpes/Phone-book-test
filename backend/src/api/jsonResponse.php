@@ -1,4 +1,4 @@
-
+<?
 function jsonResponse($data, $statusCode = 200)
 {
     http_response_code($statusCode);
