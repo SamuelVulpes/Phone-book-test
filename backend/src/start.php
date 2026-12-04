@@ -7,6 +7,10 @@ try {
     $phoneBook = new Database("PHONE_BOOK");
 
     // Регистрируем таблицы
+    $groups = $phoneBook->registrateTable('GROUPS');
+    $groups->addColumn(COLUMNTYPE::VARCHAR, 'name')
+           ->setLength(50);
+
     $students = $phoneBook->registrateTable('STUDENTS');
     $students->addColumn(COLUMNTYPE::VARCHAR, 'name')
              ->setLength(50);
@@ -19,20 +23,11 @@ try {
              ->setLength(18);
     $students->addColumn(COLUMNTYPE::BOOLEAN, 'praepostor')
              ->setDefault(false);
-
-    $groups = $phoneBook->registrateTable('GROUPS');
-    $groups->addColumn(COLUMNTYPE::VARCHAR, 'name')
-           ->setLength(50);
-
-    $studentsGroups = $phoneBook->registrateTable('STUDENTS_GROUPS');
-    $studentsGroups->addColumn(COLUMNTYPE::INT, 'group_id')
-                   ->setForeignKey($groups, 'id');
-    $studentsGroups->addColumn(COLUMNTYPE::INT, 'student_id')
-                   ->setForeignKey($students, 'id');
+    $students->addColumn(COLUMNTYPE::INT, 'group_id')
+             ->setForeignKey($groups, 'id');
 
     // Создаем все таблицы
     $phoneBook->createAllTables();
-
     
     // Создаем базу данных
     $accounts = new Database("ACCOUNTS");
@@ -57,6 +52,7 @@ try {
 
     // Создаем все таблицы
     $accounts->createAllTables();
+    echo "Databases and tables created successfully.\n";
 
 } catch (Exception $e) {
     echo "Error: " . $e->getMessage() . "\n";

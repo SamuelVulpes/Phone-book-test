@@ -13,7 +13,7 @@ class Group extends Entity
         $this->columns = $config['columns'] ?? ['id', 'name'];
         $this->primaryKey = $config['primaryKey'] ?? 'id';
         $this->foreignKeys = $config['foreignKeys'] ?? [
-            'STUDENTS_GROUPS' => ['group_id', 'student_id']
+            'PHONE_BOOK.STUDENTS' => ['group_id']
         ];
         $this->methods = $config['methods'] ?? ['GetAll', 'Create', 'Update', 'Delete'];
         

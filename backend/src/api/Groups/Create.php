@@ -5,7 +5,7 @@ try {
     $group = EntityFactory::createGroup([
         'tableName' => 'PHONE_BOOK.GROUPS'
     ]);
-    echo json_encode($group->create($_GET));
+    echo json_encode($group->create($data));
 } catch (PDOException $e) {
     throw new Exception("Database connection failed: " . $e->getMessage());
 }

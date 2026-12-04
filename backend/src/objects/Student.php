@@ -10,11 +10,11 @@ class Student extends Entity
     {
         $this->entityName = $config['entityName'] ?? 'Student';
         $this->tableName = $config['tableName'] ?? 'STUDENTS';
-        $this->columns = $config['columns'] ?? ['id', 'name', 'surname', 'patronymic', 'phone_number', 'praepostor'];
+        $this->columns = $config['columns'] ?? ['id', 'name', 'surname', 'patronymic', 'phone_number', 'praepostor', 'group_id'];
         $this->primaryKey = $config['primaryKey'] ?? 'id';
-        $this->foreignKeys = $config['foreignKeys'] ?? [
-            'STUDENTS_GROUPS' => ['group_id', 'student_id']
-        ];
+        // $this->foreignKeys = $config['foreignKeys'] ?? [
+        //     'PHONE_BOOK.STUDENTS_GROUPS' => ['group_id', 'student_id']
+        // ];
         $this->methods = $config['methods'] ?? ['GetAll', 'Create', 'Update', 'Delete'];
         
         // Добавляем дополнительные методы

@@ -5,6 +5,6 @@ COPY my.cnf /etc/mysql/conf.d/custom.cnf
 RUN chmod 644 /etc/mysql/conf.d/custom.cnf
 
 # Скрипты инициализации
-COPY init.sql /docker-entrypoint-initdb.d/
+COPY init-db.sh /docker-entrypoint-initdb.d/
 
 EXPOSE 3306

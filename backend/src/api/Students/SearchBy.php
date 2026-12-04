@@ -14,9 +14,8 @@ try {
         'tableName' => 'PHONE_BOOK.STUDENTS'
     ]);
     echo json_encode($student->getAll(
-        ['name' => $_GET['search'], 'phone_number' => $_GET['search']],
-        // [],
-        ['name' => FILTER_TYPE::LIKE, 'phone_number' => FILTER_TYPE::LIKE],
+        ['surname' => $_GET['search'], 'phone_number' => $_GET['search']],
+        ['surname' => FILTER_TYPE::LIKE, 'phone_number' => FILTER_TYPE::LIKE],
         SPLIT_TYPE::OR
     ));
 } catch (PDOException $e) {

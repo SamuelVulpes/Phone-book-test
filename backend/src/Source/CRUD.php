@@ -39,6 +39,7 @@ trait CrudMethods
             };
         } catch (PDOException $e) {
             // Логируем ошибку
+            echo json_encode(['error' => 'Database error occurred', 'details' => $e->getMessage()]);
             error_log("Database error: " . $e->getMessage());
             return false;
         }
@@ -119,10 +120,28 @@ trait CrudMethods
         $placeholders = ':' . implode(', :', array_keys($allowedData));
         
         $sql = "INSERT INTO {$this->tableName} ($columns) VALUES ($placeholders)";
-
-        $this->executeQuery($sql, $allowedData);
         
-        return (int) $this->lastInsertId();
+        $new_row_id = $this->executeQuery($sql, $allowedData);
+
+        // Добавление записей для внешних ключей
+        if (!$this->foreignKeys || count($this->foreignKeys) < 1) return (int) $new_row_id;
+
+        foreach ($this->foreignKeys as $table => $keys) {
+            // $keys[0] - ключ текущей таблицы
+            // $keys[1] - ключ другой таблицы
+            if (isset($data[$keys[0]])) {
+                $foreignData = [
+                    $keys[0] => $new_row_id,
+                    $keys[1] => $data[$keys[1]],
+                ];
+                $foreignColumns = implode(', ', array_keys($foreignData));
+                $foreignPlaceholders = ':' . implode(', :', array_keys($foreignData));
+                $foreignSql = "INSERT INTO {$table} ($foreignColumns) VALUES ($foreignPlaceholders)";
+                $this->executeQuery($foreignSql, $foreignData);
+            }
+        }
+        
+        return (int) $new_row_id;
     }
     
     public function update(int $id, array $data): bool
@@ -130,22 +149,58 @@ trait CrudMethods
         $allowedData = array_intersect_key($data, array_flip($this->columns));
         unset($allowedData[$this->primaryKey]);
         
-        if (empty($allowedData)) {
-            return false;
-        }
+        if (empty($allowedData)) return false;
         
         $set = [];
         foreach (array_keys($allowedData) as $column) {
             $set[] = "$column = :$column";
         }
         
-        $sql = "UPDATE {$this->tableName} SET " . implode(', ', $set) . " WHERE {$this->primaryKey} = :id";
+        $sql = "UPDATE {$this->tableName} SET " . implode(', ', $set) . " WHERE id = :id";
+        echo json_encode($sql);
         $allowedData['id'] = $id;
         
         return $this->executeQuery($sql, $allowedData) !== false;
     }
     
-    public function delete(int $id): bool
+    public function delete(array $data): bool
+    {
+        $id = $data['id'] ?? null;
+        if ($id === null) {
+            return false;
+        }
+        // Удаление записей для внешних ключей
+        (bool) $foreignKeysExist = false;
+        (bool) $deletedForeign = false;
+        $foreignKeysExist = $this->foreignKeys and count($this->foreignKeys) > 0;
+        if ($foreignKeysExist) {
+            foreach ($this->foreignKeys as $table => $keys) {
+                // $keys[0] - ключ текущей таблицы
+                // $keys[1] - ключ другой таблицы
+
+                // Проверка на наличие записей с данным ключом
+                $foreignGetSql = "SELECT * FROM {$table} WHERE {$keys[0]} = :id";
+                $count = count($this->executeQuery($foreignGetSql, ['id' => $id]));
+                if ($count < 1) {
+                    $deletedForeign = true;
+                    continue;
+                };
+
+                // Удаление дочерней записи
+                $foreignSql = "DELETE FROM {$table} WHERE {$keys[0]} = :id";
+                $deletedForeign = $this->executeQuery($foreignSql, ['id' => $id]);
+            }
+        }
+
+        if ($foreignKeysExist && !$deletedForeign) return false; 
+        // Удаление записи
+        $result = False;
+        $sql = "DELETE FROM {$this->tableName} WHERE {$this->primaryKey} = :id";
+        $result = $this->executeQuery($sql, ['id' => $id]) !== false;
+
+        return $result;
+    }
+    public function deleteById(int $id): bool
     {
         $sql = "DELETE FROM {$this->tableName} WHERE {$this->primaryKey} = :id";
         return $this->executeQuery($sql, ['id' => $id]) !== false;

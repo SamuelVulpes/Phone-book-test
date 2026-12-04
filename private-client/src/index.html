@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приватный интерфейс - Телефонный справочник</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="menu">
+    <div class="flex flex-row gap-18">
+        <button id="collapse-btn" type="button">Свернуть</button>
+        <div class="flex flex-row gap-10">
+            <div>logo</div>
+            <p class="logo">Телефонный справочник</p>
+        </div>
+    </div>
+    <div>
+        <p>Тест</p>
+    </div>
+</header>
+
+<div id="main">
+    <div id="left-menu" class="open menu">
+        <!-- Кнопки получаются по запросу api -->
+    </div>
+    <div id="content">
+        <!-- Контент получается по запросу api -->
+    </div>
+</div>
+<div id="form-container" style="display: none;">
+
+</div>
+
+
+    <script type="module" src="/js/main.js"></script>
+    <!-- <script type="module" src="/js/request.js"></script> -->
+</body>
+</html>

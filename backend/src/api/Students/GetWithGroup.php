@@ -17,18 +17,7 @@ try {
     $result = [];
     foreach ($students as $item) {
         $studentId = $item['id'];
-        $stmt = $student->executeQuery("SELECT * FROM `PHONE_BOOK`.`STUDENTS_GROUPS` 
-                                        WHERE student_id = :student_id", [
-                                            'student_id' => $studentId
-                                        ]);
-        if (!empty($stmt)) {
-            $groupId = $stmt[0]['group_id'];
-        } else {
-            return jsonResponse([
-                'error' => 'No group found for student with ID: ' . $studentId,
-                'status' => 'error'
-            ], 404);
-        }
+        $groupId = $item['group_id'];
         $stmt = $student->executeQuery("SELECT * FROM `PHONE_BOOK`.`GROUPS` 
                                         WHERE id = :group_id", [
                                             'group_id' => $groupId
